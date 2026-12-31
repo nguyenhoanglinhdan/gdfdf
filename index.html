@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yes/No Questions – Tiếng Anh lớp 4</title>
+<style>
+:root{--ink:#163344;--muted:#526a78;--blue:#14697c;--light:#e8f4f6;--line:#d5e4e8;--good:#167144;--bad:#b53232}*{box-sizing:border-box}body{margin:0;background:#f1f6f7;color:var(--ink);font-family:Arial,sans-serif;font-size:16px;line-height:1.5}button,input{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);padding:10px 14px;min-height:44px;font-weight:600}button:disabled{cursor:default;opacity:.55}button:focus-visible,input:focus-visible{outline:3px solid #f0aa48;outline-offset:2px}.primary{background:var(--blue);color:white;border-color:var(--blue)}.wrap{max-width:760px;margin:auto;padding:18px 14px 36px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}h1{font-size:25px;line-height:1.18;margin:0 0 4px}h2{font-size:19px;margin:0 0 6px}.caption{color:var(--muted);font-size:14px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 3px 12px #16334408}.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:14px}.tabs button{font-size:14px;padding:9px 3px;line-height:1.25}.tabs button.active{background:var(--blue);border-color:var(--blue);color:#fff}.tabs .mini{display:block;font-size:11px;margin-top:4px;font-weight:400}.topline,.navline{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.score{font-weight:bold;font-size:14px;color:var(--good)}.progress{height:6px;background:#e6eff0;border-radius:20px;overflow:hidden;margin:10px 0 14px}.progress span{display:block;height:100%;background:var(--blue);transition:width .2s}.question{font-family:"Times New Roman",serif;font-size:25px;line-height:1.35;margin:12px 0;font-weight:bold;color:#142e3e}.nav{display:flex;gap:6px}.nav button{padding:7px 12px;min-height:42px}.options{display:grid;gap:10px}.option{display:flex;text-align:left;align-items:center;gap:11px;width:100%;font-family:"Times New Roman",serif;font-size:20px;font-weight:normal;padding:12px}.option .letter{flex:none;font:600 14px Arial;background:#edf4f5;padding:6px 9px;border-radius:8px}.option:disabled{opacity:1}.option.good,.good{border-color:#5cae82!important;background:#edf9f0!important;color:var(--good)!important}.option.bad,.bad{border-color:#d59292!important;background:#fff0f0!important;color:var(--bad)!important}.answerForm{display:flex;gap:8px;flex-wrap:wrap}.answerForm input{flex:1;min-width:160px;border:1px solid #a9c4cc;border-radius:10px;padding:12px;color:var(--ink);font-size:18px}.answerForm input:disabled{opacity:1;background:#f3f6f7}.feedback{border-radius:12px;padding:13px;background:#f2f7f9;margin-top:13px;border:1px solid var(--line);font-size:15px}.feedback p{margin:6px 0}.result{font-weight:bold;font-size:17px}.correct{color:var(--good)}.wrong{color:var(--bad)}.qselect{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.qselect button{min-height:35px;min-width:36px;padding:5px;font-size:13px}.qselect button.current{outline:2px solid var(--blue);outline-offset:1px}.reset{font-size:13px;color:var(--muted);padding:7px 11px;min-height:36px}.theory table{width:100%;border-collapse:collapse;font-size:15px}.theory th,.theory td{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line);vertical-align:top}.theory th{background:var(--light)}.theory td:first-child{font-weight:bold}.note{background:var(--light);border-radius:10px;padding:12px;margin-top:14px}.note ul{padding-left:20px;margin:6px 0}.gate{max-width:420px;margin:12vh auto;padding:24px}.gate input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:12px 0}.gate button{width:100%}.error{color:var(--bad);font-size:14px;margin:8px 0} [hidden]{display:none!important}@media(max-width:480px){.wrap{padding:12px 9px 24px}.panel{padding:13px}.tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.tabs button{font-size:11px;min-height:49px;padding:6px 2px}.tabs .mini{font-size:10px}h1{font-size:21px}.question{font-size:23px}.option{font-size:19px}.theory table{font-size:13px}.theory td,.theory th{padding:8px 4px}.gate{margin:10vh 14px}.qselect{gap:5px}.qselect button{min-width:33px}.answerForm input{min-width:130px}}
+</style>
+</head>
+<body>
+<section class="panel gate" id="gate">
+<h1>Yes/No Questions</h1><p class="caption">Tiếng Anh lớp 4 · 60 câu luyện tập</p>
+<form id="login"><label for="pw">Nhập mật khẩu để bắt đầu</label><input id="pw" type="password" inputmode="numeric" autocomplete="off" placeholder="Mật khẩu" required><p id="err" class="error" role="alert" hidden>Mật khẩu chưa đúng. Em thử lại nhé!</p><button class="primary" type="submit">Vào làm bài</button></form>
+</section>
+<main class="wrap" id="app" hidden>
+<header><div><h1>Yes/No Questions</h1><div class="caption">Tiếng Anh lớp 4</div></div><div id="total" class="score"></div></header>
+<nav class="tabs" id="tabs" aria-label="Các phần bài tập"></nav>
+<section id="content" class="panel"></section>
+</main>
+<script>
+'use strict';
+const rows=[
+["Do you","I","do"],["Do they","they","do"],["Does she","she","does"],["Does he","he","does"],["Can you","I","can"],["Can she","she","can"],["Can he","he","can"],["Is it","it","is"],["Is she","she","is"],["Is he","he","is"],["Are you","I","am"],["Are they","they","are"],["Were you","I","was"],["Was she","she","was"],["Were they","they","were"]];
+const negative={do:"don't",does:"doesn't",can:"can't",is:"isn't",am:"am not",are:"aren't",was:"wasn't",were:"weren't"};
+const short=(p,v,yes)=>yes?'Yes, '+p+' '+v+'.':p==='I'&&v==='am'?"No, I'm not.":'No, '+p+' '+negative[v]+'.';
+const mc=[
+["Do you like English?","Yes, I do.","Yes, I does.","Yes, I am.",0,"Bạn có thích tiếng Anh không?"],
+["Does she like music?","Yes, she do.","Yes, she does.","Yes, she is.",1,"Cô ấy có thích âm nhạc không?"],
+["Can you swim?","Yes, I am.","Yes, I do.","Yes, I can.",2,"Bạn có biết bơi không?"],
+["Is it a pencil?","Yes, it is.","Yes, it does.","Yes, it can.",0,"Nó có phải là bút chì không?"],
+["Are you a pupil?","Yes, I are.","Yes, I am.","Yes, I do.",1,"Bạn có phải là học sinh không?"],
+["Are they your friends?","Yes, they do.","Yes, they is.","Yes, they are.",2,"Họ có phải là bạn của bạn không?"],
+["Does he play football?","No, he doesn't.","No, he don't.","No, he isn't.",0,"Cậu ấy có chơi bóng đá không?"],
+["Can she dance?","No, she doesn't.","No, she can't.","No, she isn't.",1,"Cô ấy có biết nhảy không?"],
+["Is he your brother?","No, he doesn't.","No, he can't.","No, he isn't.",2,"Cậu ấy có phải là anh/em trai của bạn không?"],
+["Do they like milk?","No, they don't.","No, they doesn't.","No, they aren't.",0,"Họ có thích sữa không?"],
+["Are you hungry?","No, I aren't.","No, I'm not.","No, I don't.",1,"Bạn có đói không?"],
+["Is she a teacher?","Yes, she does.","Yes, she can.","Yes, she is.",2,"Cô ấy có phải là giáo viên không?"],
+["Can he ride a bike?","Yes, he can.","Yes, he does.","Yes, he is.",0,"Cậu ấy có biết đi xe đạp không?"],
+["Are they in the classroom?","No, they don't.","No, they aren't.","No, they isn't.",1,"Họ có ở trong lớp học không?"],
+["Does your mother cook dinner?","Yes, she do.","Yes, she is.","Yes, she does.",2,"Mẹ bạn có nấu bữa tối không?"],
+["Do you have a ruler?","No, I don't.","No, I doesn't.","No, I'm not.",0,"Bạn có thước kẻ không?"],
+["Was she at home yesterday?","Yes, she is.","Yes, she was.","Yes, she were.",1,"Hôm qua cô ấy có ở nhà không?"],
+["Were you at school yesterday?","Yes, I were.","Yes, I am.","Yes, I was.",2,"Hôm qua bạn có ở trường không?"],
+["Is your father a doctor?","No, he isn't.","No, he doesn't.","No, she isn't.",0,"Bố bạn có phải là bác sĩ không?"],
+["Were they at the zoo yesterday?","No, they wasn't.","No, they weren't.","No, they aren't.",1,"Hôm qua họ có ở sở thú không?"]];
+const blanks=[
+["Do you like apples?","Yes, I ______.","do","Bạn có thích táo không?"],
+["Does she like cats?","Yes, she ______.","does","Cô ấy có thích mèo không?"],
+["Can you sing?","Yes, I ______.","can","Bạn có biết hát không?"],
+["Is it a book?","Yes, it ______.","is","Nó có phải là một quyển sách không?"],
+["Are you happy?","Yes, I ______.","am","Bạn có vui không?"],
+["Are they students?","Yes, they ______.","are","Họ có phải là học sinh không?"],
+["Does he like fish?","No, he ______.","doesn't","Cậu ấy có thích cá không?"],
+["Can she cook?","No, she ______.","can't","Cô ấy có biết nấu ăn không?"],
+["Is he your friend?","No, he ______.","isn't","Cậu ấy có phải là bạn của bạn không?"],
+["Do they play chess?","No, they ______.","don't","Họ có chơi cờ vua không?"],
+["Are you tired?","No, I'm ______.","not","Bạn có mệt không?"],
+["Is she your sister?","Yes, she ______.","is","Cô ấy có phải là chị/em gái của bạn không?"],
+["Can he swim?","Yes, he ______.","can","Cậu ấy có biết bơi không?"],
+["Are they teachers?","No, they ______.","aren't","Họ có phải là giáo viên không?"],
+["Was she at home?","Yes, she ______.","was","Cô ấy có ở nhà không?"]];
+const writes=[
+["Do you like bananas?","Yes, I do.","Bạn có thích chuối không?"],
+["Does she play badminton?","No, she doesn't.","Cô ấy có chơi cầu lông không?"],
+["Can you ride a bike?","Yes, I can.","Bạn có biết đi xe đạp không?"],
+["Is it your school bag?","No, it isn't.","Đó có phải là cặp sách của bạn không?"],
+["Are you ten years old?","Yes, I am.","Bạn có mười tuổi không?"],
+["Are they your classmates?","No, they aren't.","Họ có phải là bạn cùng lớp của bạn không?"],
+["Does he have a pet?","Yes, he does.","Cậu ấy có nuôi thú cưng không?"],
+["Can she play the piano?","No, she can't.","Cô ấy có biết chơi đàn piano không?"],
+["Is your mother a teacher?","Yes, she is.","Mẹ bạn có phải là giáo viên không?"],
+["Is your father a farmer?","No, he isn't.","Bố bạn có phải là nông dân không?"],
+["Are the books on the table?","Yes, they are.","Những quyển sách có ở trên bàn không?"],
+["Do your friends like football?","No, they don't.","Các bạn của bạn có thích bóng đá không?"],
+["Does Nam go to school on Mondays?","Yes, he does.","Nam có đi học vào các ngày thứ Hai không?"],
+["Can Mai speak English?","Yes, she can.","Mai có biết nói tiếng Anh không?"],
+["Were you at home yesterday?","No, I wasn't.","Hôm qua bạn có ở nhà không?"]];
+const fixes=[
+["Do you like milk?","Yes, I does.","Yes, I do.","Bạn có thích sữa không?"],
+["Does she sing?","Yes, she do.","Yes, she does.","Cô ấy có hát không?"],
+["Can you swim?","Yes, I am.","Yes, I can.","Bạn có biết bơi không?"],
+["Are you happy?","Yes, I are.","Yes, I am.","Bạn có vui không?"],
+["Is it a cat?","No, it don't.","No, it isn't.","Nó có phải là con mèo không?"],
+["Are they friends?","Yes, they is.","Yes, they are.","Họ có phải là bạn bè không?"],
+["Does he dance?","No, he don't.","No, he doesn't.","Cậu ấy có biết nhảy không?"],
+["Can she cook?","No, she doesn't.","No, she can't.","Cô ấy có biết nấu ăn không?"],
+["Is he a doctor?","Yes, he does.","Yes, he is.","Cậu ấy có phải là bác sĩ không?"],
+["Were you at school?","Yes, I were.","Yes, I was.","Bạn có ở trường không?"]];
+const parts=[
+{title:'Exercise 1 · Choose the correct answer',label:'Trắc nghiệm',instruction:'Chọn câu trả lời đúng.',data:mc.map(([q,a,b,c,k,vi])=>({q,options:[a,b,c],k,answer:[a,b,c][k],full:[a,b,c][k],vi}))},
+{title:'Exercise 2 · Fill in the blanks',label:'Điền từ',instruction:'Điền từ còn thiếu vào chỗ trống.',data:blanks.map(([q,prompt,answer,vi])=>({q,prompt,answer,full:prompt.replace('______',answer),vi}))},
+{title:'Exercise 3 · Write short answers',label:'Viết đáp án',instruction:'Viết câu trả lời ngắn đầy đủ theo gợi ý Yes hoặc No.',data:writes.map(([q,answer,vi])=>({q,prompt:'('+answer.split(',')[0]+')',answer,full:answer,vi}))},
+{title:'Exercise 4 · Correct the mistakes',label:'Sửa lỗi',instruction:'Viết lại câu trả lời sai cho đúng.',data:fixes.map(([q,prompt,answer,vi])=>({q,prompt,answer,full:answer,vi}))}
+];
+const $=id=>document.getElementById(id);
+const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function norm(s){
+return s.toLowerCase().replace(/[’‘ʼ]/g,"'").replace(/\b(?:don't|doesn't|can't|cannot|isn't|aren't|wasn't|weren't|i'm|he's|she's|it's|they're|you're|we're)\b/g,m=>({"don't":"do not","doesn't":"does not","can't":"can not","cannot":"can not","isn't":"is not","aren't":"are not","wasn't":"was not","weren't":"were not","i'm":"i am","he's":"he is","she's":"she is","it's":"it is","they're":"they are","you're":"you are","we're":"we are"})[m]).replace(/[.,!?]/g,' ').replace(/\s+/g,' ').trim();
+}
+function check(q,value,part){if(part===0)return value===q.k;return norm(value)===norm(q.answer)||(part===1&&norm(value)===norm(q.full));}
+function explain(q){
+const full=norm(q.full),m=full.match(/^(yes|no) (i|she|he|it|they) (do|does|can|is|am|are|was|were)(?: not)?$/);
+if(!m)return 'Dùng đúng chủ ngữ và trợ động từ trong câu hỏi.';
+const [,yn,p,v]=m;const ask=q.q.split(' ')[0];let subject='';
+if(q.q.split(' ')[1].toLowerCase()==='you')subject='“you” đổi thành “I”. ';
+else if(!new RegExp('^(?:Do|Does|Can|Is|Are|Was|Were) '+p+'\\b','i').test(q.q))subject='Thay chủ ngữ trong câu hỏi bằng đại từ “'+p+'”. ';
+const verb=yn==='yes'?v:(v==='am'?'am not':negative[v]+' / '+(v==='can'?'cannot':v+' not'));
+return subject+'Câu hỏi bắt đầu bằng “'+ask+'”, câu trả lời '+(yn==='yes'?'khẳng định (Yes)':'phủ định (No)')+' dùng “'+verb+'”.';
+}
+const ansVi=q=>q.full.startsWith('Yes')?'Có.':'Không.';
+let current=-1, positions=[0,0,0,0], results=parts.map(p=>Array(p.data.length).fill(null));
+const stats=i=>({done:results[i].filter(x=>x!==null).length,correct:results[i].filter(x=>x?.ok).length});
+function renderTabs(){
+$('total').textContent='Điểm: '+parts.reduce((n,p,i)=>n+stats(i).correct,0)+'/60';
+$('tabs').innerHTML=['<button data-part="-1" class="'+(current===-1?'active':'')+'">Lý thuyết</button>',...parts.map((p,i)=>'<button data-part="'+i+'" class="'+(current===i?'active':'')+'">'+(i+1)+'. '+p.label+'<span class="mini">'+stats(i).done+'/'+p.data.length+'</span></button>')].join('');
+$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{current=Number(b.dataset.part);render();});
+}
+function render(){renderTabs();if(current===-1){$('content').innerHTML='<div class="theory"><h2>Ghi nhớ cách trả lời</h2><table><thead><tr><th>Câu hỏi</th><th>Yes</th><th>No</th></tr></thead><tbody>'+rows.map(([q,p,v])=>'<tr><td>'+q+' ...?</td><td>'+short(p,v,true)+'</td><td>'+short(p,v,false)+'</td></tr>').join('')+'</tbody></table><div class="note"><strong>Mẹo ghi nhớ</strong><ul><li>Do → do / don\'t; Does → does / doesn\'t.</li><li>Can → can / can\'t; Is → is / isn\'t; Are → are / aren\'t.</li><li>Đặc biệt: you → I; Are you → I am; Were you → I was.</li><li>Dạng rút gọn và dạng đầy đủ đều được chấp nhận trong bài tự luận: don\'t = do not, doesn\'t = does not, can\'t = cannot, isn\'t = is not, aren\'t = are not, wasn\'t = was not, weren\'t = were not, I\'m not = I am not.</li></ul></div><button id="start" class="primary" style="margin-top:14px;width:100%">Bắt đầu Exercise 1 →</button></div>';$('start').onclick=()=>{current=0;render();};return;}
+const p=parts[current],i=positions[current],q=p.data[i],r=results[current][i],s=stats(current);
+const options=q.options?q.options.map((o,k)=>'<button class="option '+(r?k===q.k?'good':k===r.value?'bad':'':'')+'" data-opt="'+k+'" '+(r?'disabled':'')+'><span class="letter">'+['A','B','C'][k]+'</span><span>'+escape(o)+'</span></button>').join(''):'<form class="answerForm" id="answerForm"><input aria-label="Câu trả lời" id="answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+(current===1?'Nhập từ còn thiếu':'Nhập câu trả lời')+'" '+(r?'disabled value="'+escape(r.value)+'"':'required')+'><button class="primary" type="submit" '+(r?'disabled':'')+'>Kiểm tra</button></form>';
+$('content').innerHTML='<div class="topline"><h2>'+p.title+'</h2><button id="reset" class="reset">↻ Reset phần này</button></div><div class="caption">'+p.instruction+'</div><div class="topline" style="margin-top:10px"><span class="caption">Câu '+(i+1)+'/'+p.data.length+' · Đã làm '+s.done+'</span><span class="score">Đúng '+s.correct+'/'+p.data.length+'</span></div><div class="progress"><span style="width:'+s.done/p.data.length*100+'%"></span></div><div class="navline"><span class="caption">Câu hỏi</span><div class="nav"><button id="prev" '+(i===0?'disabled':'')+'>‹ Trước</button><button class="primary" id="next">'+(i===p.data.length-1?current===3?'Tổng kết':'Phần sau ›':'Next ›')+'</button></div></div><div class="question">'+escape(q.q)+(q.prompt?'<div style="margin-top:7px;font-weight:normal">'+escape(q.prompt)+'</div>':'')+'</div><div class="options">'+options+'</div>'+(r?'<div class="feedback" role="status"><div class="result '+(r.ok?'correct':'wrong')+'">'+(r.ok?'✓ Chính xác!':'✗ Chưa chính xác!')+'</div><p><strong>Đáp án:</strong> '+escape(q.answer)+(current===1?' — '+escape(q.full):'')+'</p><p><strong>Giải thích:</strong> '+escape(explain(q))+'</p><p><strong>Dịch nghĩa:</strong> '+escape(q.vi)+' – '+ansVi(q)+'</p></div>':'')+'<div class="qselect" aria-label="Chọn câu hỏi">'+p.data.map((_,k)=>'<button data-q="'+k+'" class="'+(k===i?'current ':'')+(results[current][k]?(results[current][k].ok?'good':'bad'):'')+'" aria-label="Câu '+(k+1)+'">'+(k+1)+'</button>').join('')+'</div>';
+$('reset').onclick=()=>{if(s.done&&!confirm('Làm lại toàn bộ phần này?'))return;results[current].fill(null);positions[current]=0;render();};
+$('prev').onclick=()=>{if(i>0){positions[current]--;render();}};
+$('next').onclick=next;
+$('content').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{positions[current]=Number(b.dataset.q);render();});
+$('content').querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>submit(Number(b.dataset.opt)));
+if($('answerForm'))$('answerForm').onsubmit=e=>{e.preventDefault();const val=$('answer').value.trim();if(val)submit(val);};
+}
+function submit(value){const i=positions[current];if(results[current][i]!==null)return;results[current][i]={value,ok:check(parts[current].data[i],value,current)};render();}
+function next(){const i=positions[current];if(i<parts[current].data.length-1){positions[current]++;render();}else if(current<3){current++;render();}else{renderSummary();}}
+function renderSummary(){renderTabs();const done=parts.reduce((n,p,i)=>n+stats(i).done,0),right=parts.reduce((n,p,i)=>n+stats(i).correct,0);$('content').innerHTML='<h2>Tổng kết bài luyện tập</h2><p class="score">Đúng '+right+'/60 · Đã làm '+done+'/60 câu</p>'+parts.map((p,i)=>'<p>'+p.title+': <strong>'+stats(i).correct+'/'+p.data.length+'</strong> (đã làm '+stats(i).done+')</p>').join('')+'<p>'+ (done===60?'Em đã hoàn thành toàn bộ bài tập!':'Em có thể quay lại các phần để làm tiếp các câu chưa trả lời.')+'</p><button id="back" class="primary">Quay lại bài tập</button>';$('back').onclick=render;}
+$('login').onsubmit=e=>{e.preventDefault();if($('pw').value.trim()==='367'){$('gate').hidden=true;$('app').hidden=false;render();}else{$('err').hidden=false;$('pw').focus();}};
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('app').hidden&&current>=0&&results[current][positions[current]]&&$('next')&&e.target.tagName!=='BUTTON'){e.preventDefault();next();}});
+</script></body></html>
